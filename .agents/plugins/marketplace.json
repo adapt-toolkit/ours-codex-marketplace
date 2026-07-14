@@ -1,0 +1,23 @@
+{
+  "name": "ours-codex-marketplace",
+  "interface": {
+    "displayName": "ours.network for Codex"
+  },
+  "plugins": [
+    {
+      "name": "ours",
+      "source": {
+        "source": "npm",
+        "package": "@ours.network/codex",
+        "version": "^0.9.1",
+        "registry": "https://registry.npmjs.org"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
+
