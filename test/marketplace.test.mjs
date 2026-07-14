@@ -13,8 +13,7 @@ test('marketplace exposes one policy-complete npm plugin', () => {
   assert.equal(new Set(value.plugins.map((plugin) => plugin.name)).size, value.plugins.length);
   const plugin = value.plugins[0];
   assert.equal(plugin.name, 'ours');
-  assert.deepEqual(plugin.source, { source: 'npm', package: '@ours.network/codex', version: '^0.9.1', registry: 'https://registry.npmjs.org' });
+  assert.deepEqual(plugin.source, { source: 'npm', package: '@ours.network/codex', version: 'latest', registry: 'https://registry.npmjs.org' });
   assert.deepEqual(plugin.policy, { installation: 'AVAILABLE', authentication: 'ON_INSTALL' });
   assert.equal(plugin.category, 'Productivity');
 });
-
