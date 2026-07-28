@@ -6,15 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
-test('marketplace exposes policy-complete ours and fleet npm plugins', () => {
+test('marketplace exposes the policy-complete core ours npm plugin', () => {
   const value = JSON.parse(readFileSync(join(root, '.agents/plugins/marketplace.json'), 'utf8'));
   assert.equal(value.name, 'ours-codex-marketplace');
   assert.equal(value.interface.displayName, 'ours.network for Codex');
   assert.equal(new Set(value.plugins.map((plugin) => plugin.name)).size, value.plugins.length);
-  assert.deepEqual(value.plugins.map((plugin) => plugin.name), ['ours', 'ours-fleet']);
+  assert.deepEqual(value.plugins.map((plugin) => plugin.name), ['ours']);
   const packages = new Map([
     ['ours', '@ours.network/codex'],
-    ['ours-fleet', '@ours.network/fleet-codex'],
   ]);
   for (const plugin of value.plugins) {
     assert.deepEqual(plugin.source, {
