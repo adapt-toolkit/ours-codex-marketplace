@@ -9,7 +9,7 @@
       "source": {
         "source": "npm",
         "package": "@ours.network/codex",
-        "version": "latest",
+        "version": "0.17.0",
         "registry": "https://registry.npmjs.org"
       },
       "policy": {
