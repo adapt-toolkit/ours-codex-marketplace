@@ -13,7 +13,7 @@ test('marketplace exposes the policy-complete core ours npm plugin', () => {
   assert.equal(new Set(value.plugins.map((plugin) => plugin.name)).size, value.plugins.length);
   assert.deepEqual(value.plugins.map((plugin) => plugin.name), ['ours']);
   const packages = new Map([
-    ['ours', { package: '@ours.network/codex', version: '0.17.0' }],
+    ['ours', { package: '@ours.network/codex', version: '2.0.9' }],
   ]);
   for (const plugin of value.plugins) {
     const expected = packages.get(plugin.name);
